@@ -287,9 +287,11 @@ def predict(model, loader, device):
 
 def confusion_matrix(y_true: torch.Tensor, y_pred: torch.Tensor, n_classes: int = 10) -> np.ndarray:
     """Matriz de confusión cm[i, j] = # de ejemplos de clase real i predichos como j."""
-    # TODO: Crea una matriz de ceros (n_classes x n_classes, dtype int) y acumula con
-    #       np.add.at(cm, (y_true_np, y_pred_np), 1). Sin ciclos for sobre los ejemplos.
-    raise NotImplementedError("Completa el bloque TODO de arriba")
+    cm = np.zeros((n_classes, n_classes), dtype=int)
+    y_true_np = y_true.detach().cpu().numpy()
+    y_pred_np = y_pred.detach().cpu().numpy()
+    np.add.at(cm, (y_true_np, y_pred_np), 1)
+    return cm
 
 
 def top_confusions(cm: np.ndarray, k: int = 5):
