@@ -218,7 +218,10 @@ def count_params(model: nn.Module) -> int:
     """Número de parámetros entrenables del modelo."""
     # TODO: Suma p.numel() de los parámetros con requires_grad=True. Verifica a mano el
     #       resultado para SimpleCNN base.
-    raise NotImplementedError("Completa el bloque TODO de arriba")
+    # p.numel() = número de elementos del tensor (pesos y sesgos de cada capa).
+    # Solo cuentan los entrenables; las medias/varianzas acumuladas de BatchNorm
+    # son buffers, no parámetros, así que parameters() no las incluye.
+    return sum(p.numel() for p in model.parameters() if p.requires_grad)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
