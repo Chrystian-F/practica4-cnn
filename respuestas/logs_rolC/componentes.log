@@ -1,0 +1,10 @@
+semilla | variante                | val máx | val final | train final | val calzado | val torso | val otros
+     42 | sin aumento             | 0.9012  | 0.8920    | 0.9123      | 0.9637      | 0.8085    | 0.9294
+     42 | solo desplazamiento     | 0.8790  | 0.8790    | 0.8753      | 0.9520      | 0.7838    | 0.9308
+     42 | solo volteo             | 0.8916  | 0.8900    | 0.9048      | 0.9488      | 0.8140    | 0.9308
+     42 | desplazamiento + volteo | 0.8726  | 0.8658    | 0.8728      | 0.9326      | 0.7812    | 0.9098
+      7 | sin aumento             | 0.9020  | 0.9020    | 0.9136      | 0.9598      | 0.8226    | 0.9484
+      7 | solo desplazamiento     | 0.8884  | 0.8884    | 0.8777      | 0.9572      | 0.7868    | 0.9532
+      7 | solo volteo             | 0.8984  | 0.8984    | 0.9035      | 0.9533      | 0.8206    | 0.9457
+      7 | desplazamiento + volteo | 0.8816  | 0.8816    | 0.8702      | 0.9507      | 0.7787    | 0.9478
+→ /home/user/practica4-cnn/respuestas/rolC_aumento_por_componente.json

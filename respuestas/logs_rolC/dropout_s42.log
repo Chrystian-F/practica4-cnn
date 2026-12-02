@@ -1,0 +1,27 @@
+### 21:24:49 python cnn_lab.py --part ablation --ablation dropout --epochs 4 --batch-size 64 --lr 1e-3 --seed 42 --out outputs/dropout_s42
+Dispositivo: cpu | hilos CPU: 4 | torch 2.15.0+cu132
+
+=== PARTE 3 · Experimento controlado: 'dropout' ===
+
+[p_drop=0.0] parámetros: 105,866
+  época 01/4 | train 0.481 / 0.828 | val 0.363 / 0.869 |   6.5 s
+  época 02/4 | train 0.318 / 0.886 | val 0.299 / 0.891 |   7.1 s
+  época 03/4 | train 0.270 / 0.901 | val 0.272 / 0.901 |   7.0 s
+  época 04/4 | train 0.241 / 0.912 | val 0.297 / 0.892 |   6.4 s
+
+[p_drop=0.3] parámetros: 105,866
+  época 01/4 | train 0.570 / 0.797 | val 0.374 / 0.863 |   6.6 s
+  época 02/4 | train 0.376 / 0.865 | val 0.319 / 0.883 |   6.7 s
+  época 03/4 | train 0.330 / 0.881 | val 0.291 / 0.888 |   7.1 s
+  época 04/4 | train 0.300 / 0.890 | val 0.298 / 0.888 |   6.3 s
+
+[p_drop=0.5] parámetros: 105,866
+  época 01/4 | train 0.661 / 0.763 | val 0.401 / 0.855 |   6.5 s
+  época 02/4 | train 0.455 / 0.837 | val 0.336 / 0.875 |   6.8 s
+  época 03/4 | train 0.396 / 0.858 | val 0.312 / 0.884 |   6.8 s
+  época 04/4 | train 0.364 / 0.869 | val 0.301 / 0.888 |   6.7 s
+
+  Configuración | Parámetros | Val acc | Train acc | Brecha | s/época
+  p_drop=0.0            |    105,866 | 0.9012  | 0.9123   | +0.0203 | 6.8
+  p_drop=0.3            |    105,866 | 0.8884  | 0.8898   | +0.0020 | 6.7
+  p_drop=0.5            |    105,866 | 0.8882  | 0.8693   | -0.0189 | 6.7

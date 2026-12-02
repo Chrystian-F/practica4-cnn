@@ -143,7 +143,28 @@ def augment_batch(x: torch.Tensor, max_shift: int = 2) -> torch.Tensor:
     #       aleatorios dx, dy en [0, 2*max_shift], recorta ventanas de 28x28 por imagen
     #       (torch.stack) y voltea con x.flip(-1) las imágenes donde torch.rand(n) <
     #       0.5. Devuelve un tensor del mismo tamaño que x.
-    raise NotImplementedError("Completa el bloque TODO de arriba")
+    s = max_shift
+    h, w = x.shape[-2:]                              # 28, 28: tamaño que debe tener la salida
+
+    # Fondo en la escala normalizada: el negro (0) pasa a (0 - MEAN) / STD = -0.8102.
+    # Rellenar con 0 dejaría un marco gris (0 normalizado = 0.286 original) que no existe.
+    bg = (0.0 - MEAN) / STD
+
+    # s píxeles de fondo por lado (izq, der, arriba, abajo): (N, 1, 28, 28) -> (N, 1, 32, 32)
+    padded = F.pad(x, (s, s, s, s), mode="constant", value=bg)
+
+    # Un offset por imagen en [0, 2s]; randint excluye el tope, por eso 2s + 1.
+    # dx = s deja la imagen centrada; dx = 0 la mueve s px a la derecha; dx = 2s, s px a la izquierda.
+    dx = torch.randint(0, 2 * s + 1, (n,)).tolist()  # columnas (eje x)
+    dy = torch.randint(0, 2 * s + 1, (n,)).tolist()  # filas (eje y): 0 baja la imagen, 2s la sube
+
+    # Ventana de h x w distinta para cada imagen; torch.stack las junta otra vez en un lote.
+    out = torch.stack([padded[i, :, dy[i]:dy[i] + h, dx[i]:dx[i] + w] for i in range(n)])
+
+    # Volteo horizontal por imagen con probabilidad 0.5: flip(-1) invierte el último eje (ancho).
+    voltear = torch.rand(n, device=x.device) < 0.5   # máscara booleana (N,), ~mitad en True
+    out[voltear] = out[voltear].flip(-1)              # solo cambian las imágenes marcadas
+    return out                                        # (N, 1, 28, 28), igual que x
 
 
 # ─────────────────────────────────────────────────────────────────────────────
