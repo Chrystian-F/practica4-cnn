@@ -52,4 +52,9 @@ La lista completa de comandos está en `comandos.md`. Para verificar el código 
 
 ## Equipo
 
-Chrystian, Ulises, Jesús, Jonathan, Jorge y Damián.
+- Bistrain Flores Roberto Ulises
+- Delgadillo Díaz Damián
+- Flores Bonilla Jesús Eduardo
+- Flores Islas Chrystian Fernando
+- López Ávila Jorge
+- Miranda Ortega Jonathan Eduardo
