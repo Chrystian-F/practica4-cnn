@@ -1,0 +1,26 @@
+Dispositivo: cpu | hilos CPU: 4 | torch 2.15.0+cpu
+
+=== PARTE 3 · Experimento controlado: 'width' ===
+
+[c1=8, c2=16] parámetros: 52,138
+  época 01/4 | train 0.527 / 0.813 | val 0.414 / 0.847 |   5.9 s
+  época 02/4 | train 0.348 / 0.875 | val 0.336 / 0.877 |   6.2 s
+  época 03/4 | train 0.305 / 0.890 | val 0.304 / 0.886 |   6.1 s
+  época 04/4 | train 0.279 / 0.899 | val 0.288 / 0.894 |   5.9 s
+
+[c1=16, c2=32] parámetros: 105,866
+  época 01/4 | train 0.478 / 0.830 | val 0.369 / 0.861 |   9.4 s
+  época 02/4 | train 0.305 / 0.891 | val 0.304 / 0.886 |   9.8 s
+  época 03/4 | train 0.263 / 0.906 | val 0.274 / 0.896 |   9.8 s
+  época 04/4 | train 0.237 / 0.912 | val 0.265 / 0.903 |   9.4 s
+
+[c1=32, c2=64] parámetros: 220,234
+  época 01/4 | train 0.439 / 0.843 | val 0.347 / 0.874 |  23.8 s
+  época 02/4 | train 0.285 / 0.896 | val 0.285 / 0.894 |  26.6 s
+  época 03/4 | train 0.241 / 0.912 | val 0.270 / 0.898 |  23.6 s
+  época 04/4 | train 0.209 / 0.924 | val 0.244 / 0.908 |  17.4 s
+
+  Configuración | Parámetros | Val acc | Train acc | Brecha | s/época
+  c1=8, c2=16           |     52,138 | 0.8936  | 0.8987   | +0.0051 | 6.0
+  c1=16, c2=32          |    105,866 | 0.9026  | 0.9122   | +0.0096 | 9.6
+  c1=32, c2=64          |    220,234 | 0.9080  | 0.9237   | +0.0157 | 22.8
