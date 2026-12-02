@@ -150,9 +150,10 @@ def _():
 def _():
     x = torch.full((256, 1, 28, 28), 5.0)
     out = lab.augment_batch(x)
-    valores = set(torch.unique(out).round(decimals=4).tolist())
-    assert round(BG, 4) in valores, f"no aparece {BG:.4f}; valores: {sorted(valores)[:5]}"
-    assert valores <= {5.0, round(BG, 4)}, f"aparecen valores ajenos: {sorted(valores)[:5]}"
+    es_imagen = torch.isclose(out, torch.tensor(5.0))
+    es_fondo = torch.isclose(out, torch.tensor(BG), atol=1e-4)
+    assert es_fondo.any(), f"no aparece el fondo {BG:.4f} en los bordes vacíos"
+    assert (es_imagen | es_fondo).all(), "aparecen valores que no son ni imagen ni fondo (¿relleno con 0?)"
 
 
 @prueba("C", "cada imagen recibe su propio desplazamiento (≤ 2 px)")
