@@ -1,0 +1,19 @@
+Dispositivo: cpu | hilos CPU: 4 | torch 2.15.0+cpu
+
+=== PARTE 3 · Experimento controlado: 'bn' ===
+
+[use_bn=False] parámetros: 105,866
+  época 01/4 | train 0.478 / 0.830 | val 0.369 / 0.861 |  11.0 s
+  época 02/4 | train 0.305 / 0.891 | val 0.304 / 0.886 |  10.5 s
+  época 03/4 | train 0.263 / 0.906 | val 0.274 / 0.896 |  10.6 s
+  época 04/4 | train 0.237 / 0.912 | val 0.265 / 0.903 |  10.1 s
+
+[use_bn=True] parámetros: 105,914
+  época 01/4 | train 0.404 / 0.854 | val 0.327 / 0.879 |  13.0 s
+  época 02/4 | train 0.276 / 0.900 | val 0.280 / 0.901 |  12.9 s
+  época 03/4 | train 0.241 / 0.913 | val 0.284 / 0.895 |  12.8 s
+  época 04/4 | train 0.218 / 0.920 | val 0.250 / 0.906 |  14.0 s
+
+  Configuración | Parámetros | Val acc | Train acc | Brecha | s/época
+  use_bn=False          |    105,866 | 0.9026  | 0.9122   | +0.0096 | 10.6
+  use_bn=True           |    105,914 | 0.9058  | 0.9202   | +0.0144 | 13.2

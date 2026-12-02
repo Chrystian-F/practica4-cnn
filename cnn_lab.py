@@ -504,7 +504,7 @@ def part_interpret(args, data, out, device):
     print("\n=== PARTE 4 · Evaluación final e interpretación ===")
     set_seed(args.seed)
     loaders = make_loaders(data, args.batch_size, args.seed)
-    model = SimpleCNN()
+    model = SimpleCNN(k=5)
     print(f"[CNN final] parámetros: {count_params(model):,}")
     fit(model, loaders, device, args.epochs, lr=args.lr)
 

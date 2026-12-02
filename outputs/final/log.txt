@@ -1,0 +1,18 @@
+Dispositivo: cpu | hilos CPU: 4 | torch 2.15.0+cpu
+
+=== PARTE 4 · Evaluación final e interpretación ===
+[CNN final] parámetros: 114,314
+  época 01/5 | train 0.458 / 0.836 | val 0.329 / 0.881 |  10.0 s
+  época 02/5 | train 0.294 / 0.894 | val 0.282 / 0.894 |  10.1 s
+  época 03/5 | train 0.252 / 0.909 | val 0.278 / 0.902 |  11.2 s
+  época 04/5 | train 0.225 / 0.918 | val 0.274 / 0.901 |  12.1 s
+  época 05/5 | train 0.202 / 0.926 | val 0.258 / 0.908 |  12.4 s
+
+  EXACTITUD EN TEST: 0.9033
+  Pares más confundidos (real → predicha):
+       Camisa → Camiseta : 174
+       Camisa → Suéter   : 107
+       Camisa → Abrigo   : 92
+       Abrigo → Suéter   : 91
+     Camiseta → Camisa   : 44
+  → figuras guardadas en outputs\final/

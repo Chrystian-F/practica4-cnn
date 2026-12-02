@@ -1,0 +1,19 @@
+Dispositivo: cpu | hilos CPU: 4 | torch 2.15.0+cpu
+
+=== PARTE 3 · Experimento controlado: 'kernel' ===
+
+[k=3] parámetros: 105,866
+  época 01/4 | train 0.481 / 0.828 | val 0.370 / 0.865 |  13.1 s
+  época 02/4 | train 0.317 / 0.886 | val 0.298 / 0.892 |  13.5 s
+  época 03/4 | train 0.270 / 0.901 | val 0.275 / 0.901 |  13.3 s
+  época 04/4 | train 0.240 / 0.912 | val 0.302 / 0.890 |  14.1 s
+
+[k=5] parámetros: 114,314
+  época 01/4 | train 0.458 / 0.836 | val 0.329 / 0.881 |  12.1 s
+  época 02/4 | train 0.294 / 0.894 | val 0.282 / 0.894 |  10.7 s
+  época 03/4 | train 0.252 / 0.909 | val 0.278 / 0.902 |  11.6 s
+  época 04/4 | train 0.225 / 0.918 | val 0.274 / 0.901 |  10.5 s
+
+  Configuración | Parámetros | Val acc | Train acc | Brecha | s/época
+  k=3                   |    105,866 | 0.9014  | 0.9125   | +0.0223 | 13.5
+  k=5                   |    114,314 | 0.9020  | 0.9179   | +0.0165 | 11.2
