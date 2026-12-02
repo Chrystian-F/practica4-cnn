@@ -1,0 +1,18 @@
+[
+  {
+    "config": "augment=False",
+    "params": 105866,
+    "val_acc": 0.9012,
+    "train_acc": 0.9122727272727272,
+    "gap": 0.02027272727272722,
+    "s_per_epoch": 6.384549648250015
+  },
+  {
+    "config": "augment=True",
+    "params": 105866,
+    "val_acc": 0.8726,
+    "train_acc": 0.8728,
+    "gap": 0.007000000000000006,
+    "s_per_epoch": 7.24736633325
+  }
+]

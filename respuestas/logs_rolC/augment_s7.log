@@ -1,0 +1,20 @@
+### 21:23:49 python cnn_lab.py --part ablation --ablation augment --epochs 4 --batch-size 64 --lr 1e-3 --seed 7 --out outputs/augment_s7
+Dispositivo: cpu | hilos CPU: 4 | torch 2.15.0+cu132
+
+=== PARTE 3 · Experimento controlado: 'augment' ===
+
+[augment=False] parámetros: 105,866
+  época 01/4 | train 0.477 / 0.831 | val 0.365 / 0.862 |   6.9 s
+  época 02/4 | train 0.305 / 0.890 | val 0.298 / 0.892 |   7.0 s
+  época 03/4 | train 0.262 / 0.906 | val 0.276 / 0.896 |   6.9 s
+  época 04/4 | train 0.237 / 0.914 | val 0.262 / 0.902 |   6.4 s
+
+[augment=True] parámetros: 105,866
+  época 01/4 | train 0.648 / 0.766 | val 0.435 / 0.836 |   6.8 s
+  época 02/4 | train 0.441 / 0.838 | val 0.382 / 0.857 |   7.6 s
+  época 03/4 | train 0.386 / 0.859 | val 0.339 / 0.874 |   7.1 s
+  época 04/4 | train 0.354 / 0.870 | val 0.313 / 0.882 |   7.2 s
+
+  Configuración | Parámetros | Val acc | Train acc | Brecha | s/época
+  augment=False         |    105,866 | 0.9020  | 0.9136   | +0.0116 | 6.8
+  augment=True          |    105,866 | 0.8816  | 0.8702   | -0.0114 | 7.2
