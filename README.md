@@ -1,42 +1,55 @@
-# Práctica 4 — CNN en Fashion-MNIST
+# Práctica 4 · Redes Neuronales Convolucionales en CPU
 
-Inteligencia Artificial · ESCOM-IPN · Entrega: 1 de diciembre, 23:59, en Teams.
+Clasificación de prendas de **Fashion-MNIST** con una CNN pequeña en **PyTorch**, entrenada solo en CPU.
+Inteligencia Artificial · ESCOM-IPN · Grupo 6CV2.
 
-La guía de roles (qué hace cada quien y en qué orden) está en el documento compartido por el Rol A.
+Comparamos una CNN contra un MLP con casi los mismos parámetros, hicimos un experimento controlado con cinco
+familias de variantes (ancho, tamaño de kernel, BatchNorm, dropout y aumento de datos) y evaluamos el modelo
+final una sola vez en el conjunto de prueba.
 
-## Instalación
+## Resultados principales
+
+| | Resultado |
+| --- | --- |
+| MLP contra CNN (validación, promedio de 2 semillas) | 0.8752 contra **0.8987** |
+| Modelo final | `SimpleCNN(k=5)`, 114,314 parámetros |
+| Exactitud de validación (época 5) | 0.908 |
+| **Exactitud en prueba** | **0.9033** |
+| Clases más confundidas | Camisa → Camiseta, Suéter y Abrigo |
+
+El análisis completo está en [`Reporte_Practica4_CNN.pdf`](Reporte_Practica4_CNN.pdf).
+
+## Estructura del repositorio
+
+| Ruta | Contenido |
+| --- | --- |
+| `cnn_lab.py` | Código de la práctica: datos, modelos, entrenamiento, evaluación y figuras |
+| `Reporte_Practica4_CNN.pdf` | Reporte final |
+| `outputs/01_muestras.png` | Parte 1: muestras del conjunto de entrenamiento |
+| `outputs/baselines_s42/`, `outputs/baselines_s7/` | Parte 2: MLP contra CNN |
+| `outputs/<familia>_s<semilla>/` | Parte 3: resultados y curvas de las 5 familias con las semillas 42 y 7 |
+| `outputs/final/` | Parte 4: matriz de confusión, filtros, mapas de activación y errores |
+| `respuestas/` | Análisis de apoyo de las Partes 1 y 3 |
+| `comandos.md` | Todas las corridas, con el comando exacto y el equipo donde se ejecutaron |
+| `ai_log.md` | Registro del uso de IA de cada integrante |
+| `verificar_todos.py`, `entregables.py`, `hardware.py` | Pruebas de cordura, lista de entregables e información del equipo |
+
+## Cómo reproducirlo
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/Scripts/activate        # Linux/macOS: source .venv/bin/activate
 pip install torch torchvision matplotlib numpy
-python cnn_lab.py --part data --fake   # prueba rápida, sin descargar datos
+
+python cnn_lab.py --part data
+python cnn_lab.py --part baselines --epochs 3 --seed 42 --out outputs/baselines_s42
+python cnn_lab.py --part ablation --ablation kernel --epochs 4 --seed 42 --out outputs/kernel_s42
+python cnn_lab.py --part interpret --epochs 5 --out outputs/final
 ```
 
-## Ramas
+La lista completa de comandos está en `comandos.md`. Para verificar el código sin descargar datos:
+`python verificar_todos.py`.
 
-Cada TODO va en su propia rama; **solo edita tu función**.
+## Equipo
 
-| Rol | Rama | Función |
-| --- | --- | --- |
-| B | `todo-params` | `count_params` |
-| C | `todo-augment` | `augment_batch` |
-| E | `todo-confusion` | `confusion_matrix` |
-
-```bash
-git checkout -b <tu-rama>
-# ... editas tu función y la pruebas ...
-git add cnn_lab.py
-git commit -m "TODO <función> (Rol X)"
-git push -u origin <tu-rama>
-```
-
-Avisa en el chat al subir tu rama; el Rol A la integra en `main`.
-
-## Reglas
-
-- Cada corrida se anota en `comandos.md` (comando exacto, rol y hardware).
-- Opciones comunes: `--batch-size 64 --lr 1e-3`; Parte 3 con `--epochs 4` y semillas 42 y 7.
-- Cada resultado va en su propia carpeta: `--out outputs/<familia>_s<semilla>`.
-- Nadie corre `--part interpret` salvo el Rol A, una sola vez.
-- Cada uso de IA se anota en `ai_log.md`.
+Chrystian, Ulises, Jesús, Jonathan, Jorge y Damián.
