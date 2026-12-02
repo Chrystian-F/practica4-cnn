@@ -1,0 +1,17 @@
+Dispositivo: cpu | hilos CPU: 4 | torch 2.15.0+cpu
+
+=== PARTE 2 · Línea base (MLP) vs. CNN ===
+
+[MLP] parámetros: 109,386
+  época 01/3 | train 0.483 / 0.826 | val 0.373 / 0.866 |   1.5 s
+  época 02/3 | train 0.355 / 0.869 | val 0.349 / 0.869 |   1.4 s
+  época 03/3 | train 0.317 / 0.883 | val 0.353 / 0.874 |   1.3 s
+
+[CNN] parámetros: 105,866
+  época 01/3 | train 0.481 / 0.828 | val 0.370 / 0.865 |   9.6 s
+  época 02/3 | train 0.317 / 0.886 | val 0.298 / 0.892 |   9.5 s
+  época 03/3 | train 0.270 / 0.901 | val 0.275 / 0.901 |  10.3 s
+
+  Modelo | Parámetros | Val acc | Train acc | s/época
+  MLP    |    109,386 | 0.8742  | 0.8831   | 1.4
+  CNN    |    105,866 | 0.9014  | 0.9009   | 9.8

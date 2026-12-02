@@ -157,3 +157,8 @@ Al final me vas a decir como hacer el push request para el actualizar el reposit
     hice una corrida corta de 1 época para confirmar que el programa corre completo; sus números no se
     reportan.
   - Comparé cada cifra de la nota con los JSON de `width` y con los míos.
+
+### 2026-12-01 — Chrystian (Roles A, D y E) — Claude (claude.ai)
+- **Necesidad:** el Rol D y el Rol E no pudieron terminar; por el plazo asumí sus partes y usé IA.
+- **Uso:** tabla consolidada de las 5 familias y criterio de elección (k=5), análisis P3.1–P3.4, interpretación de las figuras de la Parte 4 (P4.1–P4.4) y armado del reporte PDF.
+- **Verificación:** los números de las tablas se compararon con los JSON y logs del repo; la elección aplica la regla registrada por el Rol D antes de correr; las respuestas de la Parte 4 se revisaron contra las 4 figuras.
